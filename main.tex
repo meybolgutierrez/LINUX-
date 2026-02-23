@@ -1,0 +1,600 @@
+\documentclass[12pt]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+
+\geometry{a4paper, margin=2.5cm}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Manual de Linux}
+\fancyfoot[C]{Meybol Yara Gutierrez Calle}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lstset{
+language=bash,
+basicstyle=\ttfamily\small,
+keywordstyle=\color{blue},
+commentstyle=\color{gray},
+stringstyle=\color{red},
+showstringspaces=false,
+breaklines=true,
+frame=single
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Huge\bfseries Manual de Linux\par}
+\vspace{1.5cm}
+{\Large Meybol Yara Gutierrez Calle\par}
+\vspace{0.5cm}
+{\Large Trabajo Práctico - Programación We\par}
+\vspace{0.5cm}
+{\Large \today\par}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Introducción}
+
+Este manual está dirigido a administradores de sistemas Linux (SysAdmin). 
+Su objetivo es proporcionar una guía práctica y directa de los comandos esenciales 
+y avanzados utilizados en la gestión de servidores, redes, almacenamiento y automatización 
+mediante scripting Bash.
+
+\chapter{Comandos Básicos de Administración}
+
+\section{Gestión de Archivos y Directorios}
+
+\subsection{pwd}
+Muestra el directorio actual.
+\begin{lstlisting}
+$ pwd
+/home/meybol
+$ cd /etc
+$ pwd
+/etc
+$ cd /var
+$ pwd
+/var
+\end{lstlisting}
+
+\subsection{ls}
+Lista archivos y directorios.
+\begin{lstlisting}
+$ ls -l
+$ ls -la
+$ ls -lh
+$ ls /etc
+$ ls *.conf
+\end{lstlisting}
+
+\subsection{cd}
+Cambia de directorio.
+\begin{lstlisting}
+$ cd /var/log
+$ cd ..
+$ cd ~
+$ cd /usr/local
+$ cd -
+\end{lstlisting}
+
+\subsection{mkdir}
+Crea directorios.
+\begin{lstlisting}
+$ mkdir respaldo
+$ mkdir dir1 dir2
+$ mkdir -p proyectos/2026/enero
+$ mkdir /tmp/prueba
+\end{lstlisting}
+
+\subsection{rmdir}
+Elimina directorios vacíos.
+\begin{lstlisting}
+$ rmdir respaldo
+$ rmdir dir1
+\end{lstlisting}
+
+\subsection{rm}
+Elimina archivos o directorios.
+\begin{lstlisting}
+$ rm archivo.txt
+$ rm -r carpeta/
+$ rm -rf temp/
+$ rm *.log
+\end{lstlisting}
+
+\subsection{cp}
+Copia archivos o directorios.
+\begin{lstlisting}
+$ cp archivo.txt copia.txt
+$ cp -r /etc/nginx /backup/
+$ cp *.conf /tmp/
+\end{lstlisting}
+
+\subsection{mv}
+Mueve o renombra archivos.
+\begin{lstlisting}
+$ mv archivo.txt nuevo.txt
+$ mv nuevo.txt /tmp/
+$ mv *.log /var/log/backup/
+\end{lstlisting}
+
+\subsection{touch}
+Crea archivos vacíos o actualiza fecha.
+\begin{lstlisting}
+$ touch archivo.log
+$ touch prueba1.txt prueba2.txt
+\end{lstlisting}
+
+\subsection{cat}
+Muestra contenido de archivos.
+\begin{lstlisting}
+$ cat /etc/hostname
+$ cat archivo.txt
+\end{lstlisting}
+
+\subsection{less / more}
+Visualiza archivo por páginas.
+\begin{lstlisting}
+$ less /var/log/syslog
+$ more archivo.txt
+\end{lstlisting}
+
+\subsection{head}
+Muestra primeras líneas.
+\begin{lstlisting}
+$ head -10 /var/log/syslog
+$ head archivo.txt
+\end{lstlisting}
+
+\subsection{tail}
+Muestra últimas líneas.
+\begin{lstlisting}
+$ tail -20 /var/log/syslog
+$ tail -f /var/log/syslog
+$ tail archivo.txt
+\end{lstlisting}
+
+\subsection{nano / vim}
+Editores de texto.
+\begin{lstlisting}
+$ nano archivo.conf
+$ vim archivo.conf
+$ nano /etc/hosts
+\end{lstlisting}
+
+\subsection{man}
+Manual del comando.
+\begin{lstlisting}
+$ man ls
+$ man grep
+\end{lstlisting}
+
+\subsection{echo}
+Imprime texto.
+\begin{lstlisting}
+$ echo "Servidor activo"
+$ echo $HOME
+\end{lstlisting}
+
+\subsection{whoami, id}
+Información del usuario.
+\begin{lstlisting}
+$ whoami
+$ id
+$ id root
+\end{lstlisting}
+
+\subsection{su, sudo}
+Cambiar usuario o ejecutar como root.
+\begin{lstlisting}
+$ su -
+$ sudo systemctl restart ssh
+$ sudo apt update
+\end{lstlisting}
+
+\subsection{passwd}
+Cambiar contraseña.
+\begin{lstlisting}
+$ passwd
+$ sudo passwd usuario
+\end{lstlisting}
+
+\subsection{date, cal}
+Fecha y calendario.
+\begin{lstlisting}
+$ date
+$ cal
+$ cal 2026
+\end{lstlisting}
+
+\subsection{which}
+Ubica binario del comando.
+\begin{lstlisting}
+$ which bash
+$ which python3
+\end{lstlisting}
+
+\subsection{find}
+Buscar archivos.
+\begin{lstlisting}
+$ find /etc -name "*.conf"
+$ find /home -type f -size +10M
+\end{lstlisting}
+
+\subsection{grep}
+Buscar patrones.
+\begin{lstlisting}
+$ grep "error" /var/log/syslog
+$ grep -i "root" /etc/passwd
+\end{lstlisting}
+
+\subsection{wc}
+Contar líneas/palabras.
+\begin{lstlisting}
+$ wc -l archivo.txt
+$ wc -w archivo.txt
+\end{lstlisting}
+
+\subsection{sort, uniq}
+Ordenar y eliminar duplicados.
+\begin{lstlisting}
+$ sort lista.txt
+$ uniq lista.txt
+$ sort lista.txt | uniq
+\end{lstlisting}
+
+\subsection{chmod, chown}
+Permisos y propietario.
+\begin{lstlisting}
+$ chmod 755 script.sh
+$ chown root:root archivo.conf
+$ chmod +x script.sh
+\end{lstlisting}
+
+\subsection{df, du}
+Espacio en disco.
+\begin{lstlisting}
+$ df -h
+$ du -sh /var/log
+$ du -h --max-depth=1
+\end{lstlisting}
+
+\subsection{ps, kill}
+Procesos.
+\begin{lstlisting}
+$ ps aux
+$ kill -9 1234
+$ killall firefox
+\end{lstlisting}
+
+\subsection{ip a / ifconfig}
+Configuración de red.
+\begin{lstlisting}
+$ ip a
+$ ip route
+$ ifconfig
+\end{lstlisting}
+
+\subsection{ping}
+Prueba conectividad.
+\begin{lstlisting}
+$ ping google.com
+$ ping -c 4 8.8.8.8
+\end{lstlisting}
+
+\subsection{tar}
+Comprimir/descomprimir.
+\begin{lstlisting}
+$ tar -czvf backup.tar.gz carpeta/
+$ tar -xzvf backup.tar.gz
+$ tar -tvf backup.tar.gz
+\end{lstlisting}
+
+\subsection{wget / curl}
+Descargar archivos.
+\begin{lstlisting}
+$ wget http://example.com/file
+$ curl -O http://example.com/file
+$ curl -I http://example.com
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Comandos Avanzados para SysAdmin}
+
+\section{awk}
+Procesamiento de texto.
+\begin{lstlisting}
+$ awk '{print $1}' archivo.txt
+$ awk -F: '{print $1}' /etc/passwd
+\end{lstlisting}
+
+\section{sed}
+Editar texto en flujo.
+\begin{lstlisting}
+$ sed 's/error/ERROR/g' archivo.log
+$ sed -n '1,10p' archivo.txt
+\end{lstlisting}
+
+\section{cron / crontab}
+Programar tareas.
+\begin{lstlisting}
+$ crontab -e
+0 2 * * * /backup.sh
+$ crontab -l
+\end{lstlisting}
+
+\section{systemctl}
+Gestionar servicios.
+\begin{lstlisting}
+$ systemctl start nginx
+$ systemctl enable nginx
+$ systemctl status nginx
+$ systemctl restart ssh
+\end{lstlisting}
+
+\section{journalctl}
+Ver logs.
+\begin{lstlisting}
+$ journalctl -xe
+$ journalctl -u nginx
+\end{lstlisting}
+
+\section{netstat / ss}
+Puertos y sockets.
+\begin{lstlisting}
+$ ss -tulpn
+$ netstat -tulnp
+\end{lstlisting}
+
+\section{tcpdump}
+Captura tráfico.
+\begin{lstlisting}
+$ tcpdump -i eth0
+$ tcpdump port 80
+\end{lstlisting}
+
+\section{iptables}
+Firewall.
+\begin{lstlisting}
+$ iptables -L
+$ iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+\end{lstlisting}
+
+\section{rsync}
+Sincronización.
+\begin{lstlisting}
+$ rsync -avz /origen usuario@servidor:/destino
+$ rsync -av --delete /origen /backup
+\end{lstlisting}
+
+\section{ssh / scp}
+Conexión remota.
+\begin{lstlisting}
+$ ssh usuario@servidor
+$ scp archivo usuario@servidor:/tmp
+$ ssh -p 2222 usuario@servidor
+\end{lstlisting}
+
+\section{gpg}
+Cifrado.
+\begin{lstlisting}
+$ gpg -c archivo.txt
+$ gpg -d archivo.txt.gpg
+\end{lstlisting}
+
+\section{lvm}
+Gestión de volúmenes.
+\begin{lstlisting}
+$ pvcreate /dev/sdb1
+$ vgcreate vgdatos /dev/sdb1
+$ lvcreate -L 10G -n lvbackup vgdatos
+$ lvdisplay
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Errores Comunes y Soluciones}
+
+Los siguientes errores son frecuentes en sistemas Linux. Se explica cómo identificarlos y cómo solucionarlos.
+
+\begin{itemize}
+
+\item \textbf{Permission denied}
+
+Cómo identificarlo: El sistema muestra "Permission denied" al ejecutar un archivo o acceder a un directorio.
+
+Causa: El usuario no tiene permisos de lectura, escritura o ejecución.
+
+Solución:
+\begin{itemize}
+\item Ver permisos con ls -l
+\item Cambiar permisos con chmod +x archivo
+\item Ejecutar como administrador con sudo
+\end{itemize}
+
+\item \textbf{Command not found}
+
+Cómo identificarlo: El sistema muestra "command not found".
+
+Causa: El comando está mal escrito o no está instalado o no está en el PATH.
+
+Solución:
+\begin{itemize}
+\item Verificar escritura
+\item Usar which comando
+\item Instalar el paquete correspondiente
+\item Revisar variable \$PATH con echo \$PATH
+\end{itemize}
+
+\item \textbf{No such file or directory}
+
+Cómo identificarlo: Aparece cuando intentamos acceder a un archivo inexistente.
+
+Causa: Ruta incorrecta (relativa vs absoluta) o archivo no creado.
+
+Solución:
+\begin{itemize}
+\item Verificar ubicación con pwd
+\item Listar contenido con ls
+\item Usar ruta absoluta si es necesario
+\end{itemize}
+
+\item \textbf{Directory not empty}
+
+Cómo identificarlo: Aparece al intentar eliminar un directorio con rmdir.
+
+Causa: El directorio contiene archivos.
+
+Solución:
+\begin{itemize}
+\item Usar rm -r directorio
+\item Verificar contenido antes con ls
+\end{itemize}
+
+\item \textbf{Bad interpreter}
+
+Cómo identificarlo: Error al ejecutar script tipo "^M: bad interpreter".
+
+Causa: Archivo creado en Windows con saltos de línea CRLF.
+
+Solución:
+\begin{itemize}
+\item Usar dos2unix archivo.sh
+\item Verificar encabezado #!/bin/bash
+\end{itemize}
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Tuberías y Redirecciones}
+
+En Linux todo es un flujo de datos. Los programas reciben información (entrada), la procesan y generan salida.
+
+\section*{Conceptos Básicos}
+
+\begin{itemize}
+\item \textbf{Standard Input (stdin)}: Entrada estándar (teclado o archivo).
+\item \textbf{Standard Output (stdout)}: Salida estándar (pantalla).
+\item \textbf{Standard Error (stderr)}: Canal donde se muestran errores.
+\end{itemize}
+
+\section*{Operadores}
+
+\begin{itemize}
+\item | : Pipe. Envía la salida de un comando como entrada de otro.
+\item > : Redirige la salida y sobrescribe el archivo.
+\item >> : Añade la salida al final del archivo.
+\item 2> : Redirige los errores a un archivo.
+\end{itemize}
+
+\section*{Ejemplos}
+
+\textbf{1. Filtro combinado (ls con grep)}
+
+\begin{lstlisting}
+ls | grep archivo.txt
+\end{lstlisting}
+
+Busca un archivo específico dentro del listado generado por ls.
+
+\textbf{2. Conteo y ordenamiento}
+
+\begin{lstlisting}
+cat datos.txt | sort | uniq | wc -l
+\end{lstlisting}
+
+Muestra el contenido del archivo, lo ordena, elimina duplicados y cuenta líneas únicas.
+
+\textbf{3. Registro de errores}
+
+\begin{lstlisting}
+ls directorio_inexistente 2> errores.log
+\end{lstlisting}
+
+Intenta listar un directorio que no existe y guarda el error en errores.log.
+
+\section*{Otros ejemplos}
+
+\begin{lstlisting}
+ls -la > lista.txt
+echo "nuevo log" >> archivo.log
+ps aux | grep apache
+cat /var/log/syslog | grep "error" | tail -20 | sort | uniq -c
+find . -type f -name "*.tmp" | wc -l
+dmesg | tee boot.log
+comando 2> error.log
+\end{lstlisting}
+\newpage
+\section*{Anexo de Transparencia en el Uso de IA}
+\addcontentsline{toc}{section}{Anexo de Transparencia en el Uso de IA}
+
+\subsection*{1. Herramienta de Inteligencia Artificial utilizada}
+
+ChatGPT (modelo de lenguaje basado en inteligencia artificial).
+
+\bigskip
+
+\subsection*{2. Prompt exacto enviado a la IA}
+
+\begin{quote}
+Actúa como experto en Linux. Genera un manual técnico en LaTeX para la estudiante Meybol Yara Gutierrez Calle, enfocado en administración de sistemas.
+
+Estructura obligatoria (5 secciones):
+
+1. Comandos Básicos.  
+Incluir: pwd, ls, cd, mkdir, rmdir, touch, cp, mv, rm, cat, less, head, tail, chmod, chown, ps, kill, grep, find, man.  
+Clasificar por función y presentar 2–3 ejemplos por comando.
+
+2. Comandos Avanzados.  
+Incluir: awk, sed, cron/crontab, rsync, systemctl, top/htop, df/du, netstat/ss, iptables/ufw, tcpdump, ssh, scp.  
+Presentar 2–3 ejemplos prácticos por comando.
+
+3. Programación Shell.  
+Estructuras: variables, condicionales, bucles, funciones y argumentos.  
+Incluir ejemplos de scripts orientados a administración.
+
+4. Errores Comunes.  
+Desarrollar mensaje, causa y solución para cada error indicado.
+
+5. Tuberías y Redirecciones.  
+Explicar operadores y presentar ejemplos complejos con análisis paso a paso.
+
+Requisitos finales:  
+Título formal, créditos académicos, código LaTeX completo y funcional e inclusión de transparencia en uso de IA.
+\end{quote}
+
+\bigskip
+
+\subsection*{3. Parte del manual generada o asistida por la IA}
+
+La herramienta de IA fue utilizada como apoyo en:
+
+\begin{itemize}
+\item Organización y estructuración general del documento.
+\item Redacción técnica de los contenidos.
+\item Generación de ejemplos prácticos de comandos.
+\item Propuesta de scripts en Bash con fines administrativos.
+\item Ampliación de la sección de errores comunes.
+\item Elaboración del código LaTeX estructurado.
+\end{itemize}
+
+\bigskip
+
+\noindent
+
+\end{document}
